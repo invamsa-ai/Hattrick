@@ -15,7 +15,6 @@ import {
   Users,
   User,
   LogOut,
-  Menu,
   X,
   Sun,
   Moon,
@@ -69,12 +68,11 @@ export default function UserLayout({ children }: { children: React.ReactNode }) 
 
       {/* Sidebar */}
       <aside
-        className={`fixed top-0 ${isRTL ? "right-0" : "left-0"} h-full z-30 flex flex-col transition-transform duration-300 lg:translate-x-0 lg:static lg:z-auto`}
+        className={`fixed top-0 ${isRTL ? "right-0" : "left-0"} h-full z-30 flex flex-col transition-transform duration-300 ${sidebarOpen ? "translate-x-0" : isRTL ? "translate-x-full" : "-translate-x-full"} lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 lg:z-auto lg:flex-shrink-0`}
         style={{
           width: "240px",
           background: sidebarBg,
           borderInlineEnd: `1px solid ${borderColor}`,
-          transform: sidebarOpen ? "translateX(0)" : isRTL ? "translateX(100%)" : "translateX(-100%)",
         }}
       >
         {/* Logo */}
@@ -157,11 +155,8 @@ export default function UserLayout({ children }: { children: React.ReactNode }) 
       {/* Main content */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top bar (mobile) */}
-        <header className="lg:hidden flex items-center gap-3 px-4 py-3 sticky top-0 z-10"
+        <header className="flex items-center gap-3 px-4 py-3 sticky top-0 z-10 sm:hidden"
           style={{ background: sidebarBg, borderBottom: `1px solid ${borderColor}` }}>
-          <button onClick={() => setSidebarOpen(true)} style={{ color: mutedColor }}>
-            <Menu className="w-6 h-6" />
-          </button>
           <span className="font-bold text-sm" style={{ color: "#F3BA2F" }}>Hattrick</span>
           <div className="ms-auto flex items-center gap-2">
             <button onClick={toggleTheme} style={{ color: mutedColor }}>
@@ -171,9 +166,42 @@ export default function UserLayout({ children }: { children: React.ReactNode }) 
         </header>
 
         {/* Page content */}
-        <main className="flex-1 p-4 lg:p-6 overflow-auto">
+        <main className="flex-1 p-4 pb-24 sm:pb-4 lg:p-6 overflow-auto">
           {children}
         </main>
+
+        {/* Mobile bottom navigation */}
+        <nav className="sm:hidden fixed bottom-0 left-0 right-0 z-20 border-t px-2 py-2"
+          style={{
+            background: sidebarBg,
+            borderColor: borderColor,
+            boxShadow: "0 -8px 24px rgba(0,0,0,0.12)",
+          }}>
+          <div className="flex items-center justify-around">
+            {navItems.slice(0, 4).map((item) => {
+              const isActive = location === item.path;
+              return (
+                <button
+                  key={item.path}
+                  onClick={() => navigate(item.path)}
+                  className="flex flex-col items-center gap-1 rounded-xl px-3 py-2 text-[11px]"
+                  style={{ color: isActive ? "#F3BA2F" : mutedColor }}
+                >
+                  {item.icon}
+                  <span>{t(item.labelKey)}</span>
+                </button>
+              );
+            })}
+            <button
+              onClick={() => navigate("/profile")}
+              className="flex flex-col items-center gap-1 rounded-xl px-3 py-2 text-[11px]"
+              style={{ color: location === "/profile" ? "#F3BA2F" : mutedColor }}
+            >
+              <User className="w-5 h-5" />
+              <span>{t("profile")}</span>
+            </button>
+          </div>
+        </nav>
       </div>
     </div>
   );

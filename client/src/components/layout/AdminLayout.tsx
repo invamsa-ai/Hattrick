@@ -58,12 +58,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
       {/* Sidebar */}
       <aside
-        className={`fixed top-0 ${isRTL ? "right-0" : "left-0"} h-full z-30 flex flex-col transition-transform duration-300 lg:translate-x-0 lg:static lg:z-auto`}
+        className={`fixed top-0 ${isRTL ? "right-0" : "left-0"} h-full z-30 flex flex-col transition-transform duration-300 ${sidebarOpen ? "translate-x-0" : isRTL ? "translate-x-full" : "-translate-x-full"} lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 lg:z-auto lg:flex-shrink-0`}
         style={{
           width: "240px",
           background: sidebarBg,
           borderInlineEnd: `1px solid ${borderColor}`,
-          transform: sidebarOpen ? "translateX(0)" : isRTL ? "translateX(100%)" : "translateX(-100%)",
         }}
       >
         {/* Logo */}
